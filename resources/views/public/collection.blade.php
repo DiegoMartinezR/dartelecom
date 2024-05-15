@@ -15,7 +15,7 @@
                 <div class="flex justify-center items-center relative">
                     <img src="{{ asset('images/img/anio_24.png') }}" alt="doomine" />
 
-                    <div class="absolute bottom-[10%]">
+                    <div class="absolute flex flex-col justify-center items-center">
                         <h2 class="font-boldItalicDisplay text-text40 md:text-text64 xl:text-text68">
                             @if ($filtro == 0)
                                  Colecciones
@@ -50,7 +50,7 @@
             </div>
 
             <div class="block md:hidden">
-                <img src="{{ asset($collection->url_image . $collection->name_image) }}" alt="colection" class="w-full h-full" />
+                <img src="{{ asset($collection->url_image2 . $collection->name_image2) }}" alt="colection" class="w-full h-full" />
             </div>
             
             @endif
@@ -108,15 +108,25 @@
 
                             <div class="order-1 lg:order-2">
                                 <p class="font-boldDisplay text-text12 md:text-text14 xl:text-text16 text-textWhite">
-                                    {{ $item->categoria->name }}
+                                    @if (!is_null($item->categoria) && !is_null($item->categoria->name))
+                                            {{$item->categoria->name}}
+                                    @else
+                                        S/C
+                                    @endif
                                 </p>
                             </div>
                         </div>
 
-                        <div class="bg-white absolute top-[10px] left-[10px] md:top-[25px] md:left-[25px] rounded-md py-1 px-2">
-                            <p class="font-regularDisplay text-[8px] md:text-text16 xl:text-text18 text-textBlack">
-                                New
-                            </p>
+                        <div class="absolute top-[10px] left-[10px] md:top-[20px] md:left-[20px]">
+                            <div class="flex gap-3 flex-wrap">
+                                @foreach ($item->tags as $tag)
+                                <div class="bg-white  rounded-md py-1 px-2">
+                                    <p class="font-regularDisplay text-[8px] md:text-text16 text-textBlack ">
+                                        {{$tag->name}}
+                                    </p>
+                                </div>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 @endforeach
