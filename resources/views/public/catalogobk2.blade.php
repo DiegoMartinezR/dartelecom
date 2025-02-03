@@ -222,7 +222,7 @@
 
 
                                                     @foreach ($brands as $brand)
-                                                        <div class="flex justify-between py-4 brand-filter"
+                                                        <div class="flex justify-between py-4 brand-item"
                                                             data-brand-id="{{ $brand->id }}">
                                                             <!-- Label con estilos dinámicos -->
                                                             <label for="brand-{{ $brand->id }}"
@@ -305,7 +305,7 @@
                             role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1"
                             id="dropdown-menu">
                             <div class="py-1 m-4" role="none">
-                                <div class="flex justify-between py-4 sort-filter" data-sort-by="default">
+                                <div class="flex justify-between py-4 sort-item" data-sort-by="default">
                                     <!-- Label con estilos dinámicos -->
                                     <label for="filter-defecto"
                                         class="flex items-center cursor-pointer w-full justify-between">
@@ -330,7 +330,7 @@
 
                                     </label>
                                 </div>
-                                <div class="flex justify-between py-4 sort-filter" data-sort-by="popular">
+                                <div class="flex justify-between py-4 sort-item" data-sort-by="popular">
                                     <!-- Label con estilos dinámicos -->
                                     <label for="filter-popular"
                                         class="flex items-center cursor-pointer w-full justify-between">
@@ -356,7 +356,7 @@
                                     </label>
                                 </div>
 
-                                <div class="flex justify-between py-4 sort-filter" data-sort-by="latest">
+                                <div class="flex justify-between py-4 sort-item" data-sort-by="latest">
                                     <!-- Label con estilos dinámicos -->
                                     <label for="filter-ultimos"
                                         class="flex items-center cursor-pointer w-full justify-between">
@@ -381,7 +381,7 @@
 
                                     </label>
                                 </div>
-                                <div class="flex justify-between py-4 sort-filter" data-sort-by="low_to_high">
+                                <div class="flex justify-between py-4 sort-item" data-sort-by="low_to_high">
                                     <!-- Label con estilos dinámicos -->
                                     <label for="filter-menor"
                                         class="flex items-center cursor-pointer w-full justify-between">
@@ -406,7 +406,7 @@
 
                                     </label>
                                 </div>
-                                <div class="flex justify-between py-4 sort-filter" data-sort-by="high_to_low">
+                                <div class="flex justify-between py-4 sort-item" data-sort-by="high_to_low">
                                     <!-- Label con estilos dinámicos -->
                                     <label for="filter-mayor"
                                         class="flex items-center cursor-pointer w-full justify-between">
@@ -613,6 +613,7 @@
             document.querySelectorAll('.sort-item').forEach(sort => {
                 sort.addEventListener('click', function() {
                     selectedSort = this.getAttribute('data-sort-by');
+                    console.log(selectedSort)
                     applyFilters();
                 });
             });
