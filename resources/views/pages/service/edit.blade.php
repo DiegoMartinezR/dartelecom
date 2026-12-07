@@ -194,7 +194,7 @@
                                     <label for="album">Galería de imágenes</label>
                                     <div class="border p-4 rounded shadow mt-1" id="gallery-container">
                                         <!-- Imágenes -->
-                                        @if ($album->images->isNotEmpty())
+                                        @if ($album && $album->images->isNotEmpty())
                                             <div class="grid grid-cols-3 gap-4">
                                                 @foreach ($album->images as $image)
                                                     <div class="relative group" id="image-{{ $image->id }}">
@@ -338,7 +338,13 @@
                 formData.append('images[]', files[i]);
             }
 
-            fetch('{{ route('servicio.uploadImages', $album->id) }}', {
+            const uploadUrl = @json($album ? route('servicio.uploadImages', $album->id) : null);
+            if (!uploadUrl) {
+                Swal.fire('Error', 'No se encontró un álbum asociado a este servicio.', 'error');
+                return;
+            }
+
+            fetch(uploadUrl, {
                     method: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': '{{ csrf_token() }}',

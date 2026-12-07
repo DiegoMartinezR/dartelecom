@@ -122,7 +122,7 @@ class ServiceController extends Controller
                 $oldSlug = $service->slug;
                 $service->slug = $newSlug;
                 $album = Album::where('name', $oldSlug)->first();
-                if ($album) {
+                if ($album && !Album::where('name', $newSlug)->where('id', '!=', $album->id)->exists()) {
                     $album->name = $newSlug;
                     $album->save();
                 }
@@ -198,14 +198,27 @@ class ServiceController extends Controller
      */
     public function edit(Service $service, $id)
     {
+        $servicios = Service::findOrFail($id);
+        $albumName = $servicios->slug ?: Str::slug($servicios->title);
 
-        $servicios = Service::find($id);
-        $albumName = $servicios->slug;
         $album = Album::where('name', $albumName)->withCount('images', 'children')->first();
+
+        if (!$album && !empty($albumName)) {
+            $servicesAlbum = Album::firstOrCreate(
+                ['name' => 'Servicios'],
+                ['description' => 'Contenedor principal para los Servicios.']
+            );
+
+            $album = Album::firstOrCreate(
+                ['name' => $albumName],
+                ['parent_id' => $servicesAlbum->id]
+            );
+        }
 
         if ($album) {
             $album->load('children', 'images');
         }
+
         return view('pages.service.edit', compact('servicios', 'album'));
     }
 
@@ -248,7 +261,7 @@ class ServiceController extends Controller
                 $oldSlug = $service->slug;
                 $service->slug = $newSlug;
                 $album = Album::where('name', $oldSlug)->first();
-                if ($album) {
+                if ($album && !Album::where('name', $newSlug)->where('id', '!=', $album->id)->exists()) {
                     $album->name = $newSlug;
                     $album->save();
                 }
